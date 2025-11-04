@@ -1,0 +1,245 @@
+﻿<Window x:Class="RingtoneInfoEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RingtoneInfoEditor"
+        xmlns:converters="clr-namespace:RingtoneInfoEditor.Converters"
+        mc:Ignorable="d"
+        Title="音频信息编辑器" Height="550" Width="780"
+        MinHeight="610" MinWidth="780"
+        AllowDrop="True"
+        PreviewDragEnter="Window_DragEnter"
+        PreviewDragOver="Window_DragEnter"
+        PreviewDrop="Window_Drop"
+        Background="#F5F5F5"
+        Icon="pack://application:,,,/app_icon.ico">
+    <Window.Resources>
+        <converters:BoolToColorConverter x:Key="BoolToColorConverter"/>
+    </Window.Resources>
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#E3F2FD"
+                BorderBrush="#2196F3"
+                BorderThickness="2"
+                CornerRadius="8"
+                Padding="30"
+                Margin="0,0,0,15">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="📁 拖拽音频文件到此处"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="#1976D2"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="或点击打开文件按钮"
+                           FontSize="12"
+                           Foreground="#666"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"/>
+                <TextBlock Text="支持格式：MP3、OGG"
+                           FontSize="11"
+                           Foreground="#999"
+                           HorizontalAlignment="Center"
+                           Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <UniformGrid Grid.Row="1" Rows="1" Columns="3" Margin="0,0,0,15">
+            <Button Content="打开文件"
+                    Command="{Binding OpenFileCommand}"
+                    Height="36"
+                    Margin="0,0,5,0"
+                    Background="#2196F3"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="6"
+                                            Padding="8,0">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1976D2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#BDBDBD"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button Content="保存"
+                    Command="{Binding SaveFileCommand}"
+                    Height="36"
+                    Margin="5,0"
+                    Background="#4CAF50"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="6"
+                                            Padding="8,0">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#388E3C"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#BDBDBD"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button Content="另存为..."
+                    Command="{Binding SaveAsFileCommand}"
+                    Height="36"
+                    Margin="5,0,0,0"
+                    Background="#FF9800"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="6"
+                                            Padding="8,0">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F57C00"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#BDBDBD"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </UniformGrid>
+
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#DDD"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20,15,20,20"
+                Margin="0,0,0,15">
+            <Grid IsEnabled="{Binding HasFile}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 文件名 - 跨两列 -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="文件名：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" Text="{Binding CurrentMetadata.FileName, Mode=OneWay}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1" IsReadOnly="True" Background="#F5F5F5"/>
+
+                    <!-- 左列 -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="标题：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding CurrentMetadata.Title, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="艺术家：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CurrentMetadata.Artist, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="专辑：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding CurrentMetadata.Album, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="音轨名称：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding CurrentMetadata.TrackName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="专辑艺术家：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding CurrentMetadata.AlbumArtist, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <!-- 右列 -->
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="作曲家：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding CurrentMetadata.Composer, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="3" Text="年份：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="2" Grid.Column="4" Text="{Binding CurrentMetadata.Year, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="3" Text="音轨编号：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="3" Grid.Column="4" Text="{Binding CurrentMetadata.Track, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="3" Text="流派：" FontWeight="SemiBold" Margin="0,0,10,10" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="4" Grid.Column="4" Text="{Binding CurrentMetadata.Genre, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" Padding="8,6" BorderBrush="#CCC" BorderThickness="1"/>
+
+                    <!-- Android循环 - 跨两列 -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Android循环：" FontWeight="SemiBold" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <Border Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="4" BorderBrush="#CCC" BorderThickness="1" Background="White" CornerRadius="3" Padding="8,6">
+                        <CheckBox IsChecked="{Binding CurrentMetadata.AndroidLoop, UpdateSourceTrigger=PropertyChanged}"
+                                  VerticalAlignment="Center"
+                                  Content="启用铃声循环播放"
+                                  FontSize="13"/>
+                    </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3"
+                Background="White"
+                BorderBrush="#DDD"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12,8">
+            <DockPanel>
+                <TextBlock Text="●"
+                           Foreground="{Binding HasUnsavedChanges, Converter={StaticResource BoolToColorConverter}}"
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"
+                           DockPanel.Dock="Left"/>
+                <TextBlock Text="{Binding StatusMessage}"
+                           VerticalAlignment="Center"
+                           Foreground="#666"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
